@@ -1,0 +1,323 @@
+# AI Storytelling Tutor - Design Document
+
+## 1. Project Overview
+
+### Vision Statement
+Building a personalized, conversational AI tutor that engages 12-13 year olds through storytelling, making learning science and math concepts feel like an adventure rather than homework.
+
+### Core Value Proposition
+- **For Students**: Learning feels like chatting with a smart, funny friend who makes complex topics simple
+- **For Parents**: Clear visibility into child's learning progress with evidence of deeper understanding, not just completion
+
+### Success Metrics
+- **Engagement**: 15+ minutes per session, 4+ sessions per week
+- **Learning**: Demonstrated conceptual understanding through Socratic questioning
+- **Retention**: 80% of users still active after 30 days
+
+---
+
+## 2. User Research & Personas
+
+### Primary User: The 12-13 Year Old Learner
+**Name**: Alex (representing both boys and girls)
+- **Attention Span**: 15-20 minutes for focused learning
+- **Communication Style**: Prefers texting, casual language, quick responses
+- **Motivation**: Curious about how things work, likes feeling smart, wants independence
+- **Pain Points**: Traditional homework feels boring, gets stuck and frustrated, loses interest quickly
+- **Device Usage**: Primarily mobile phone, some tablet use
+
+### Secondary User: The Parent/Guardian
+**Name**: Sarah (working parent, age 35-45)
+- **Goals**: Wants child to truly understand concepts, not just memorize
+- **Concerns**: Screen time balance, child's academic progress, value for money
+- **Pain Points**: Can't always help with homework, struggles to know if child truly "gets it"
+- **Device Usage**: Mobile for quick checks, desktop/tablet for detailed reviews
+
+---
+
+## 3. Information Architecture
+
+### User Journey Map
+
+#### Parent Onboarding Flow
+1. **Discovery** → Landing page with value proposition
+2. **Signup** → Account creation with basic info
+3. **Child Profile Setup** → Detailed questionnaire about learning style/behavior
+4. **Payment** → Subscription setup
+5. **Child Invitation** → Invite child to complete their profile
+6. **Dashboard Access** → Monitor progress and insights
+
+#### Child Onboarding Flow
+1. **Welcome** → Fun, friendly introduction to AI tutor
+2. **Interest Survey** → Interactive questionnaire about hobbies/interests
+3. **Learning Style Assessment** → Gamified questions to understand preferences
+4. **First Lesson** → Introductory conversation to set expectations
+5. **Regular Sessions** → Daily learning conversations
+
+#### Daily Learning Session Flow
+1. **Check-in** → "How are you feeling today?"
+2. **Topic Introduction** → Socratic questioning to assess current understanding
+3. **Concept Exploration** → Story-driven explanation with thought experiments
+4. **Practice Application** → Interactive questions and scenarios
+5. **Reflection** → "What was interesting? What was confusing?"
+6. **Progress Update** → Visual representation of learning journey
+
+---
+
+## 4. Design System
+
+### Color Palette
+**Primary Colors:**
+- **Deep Blue (#1E3A8A)**: Trust, focus, intelligence
+- **Teal (#0D9488)**: Growth, curiosity, balance
+- **Warm White (#FEFEFE)**: Clean, spacious, clarity
+
+**Accent Colors:**
+- **Vibrant Orange (#F59E0B)**: Excitement, discovery moments
+- **Soft Purple (#8B5CF6)**: Creativity, imagination
+- **Success Green (#10B981)**: Achievement, progress
+
+**Usage Guidelines:**
+- Deep blue for primary navigation and headers
+- Teal for AI chat bubbles and interactive elements
+- Orange for "aha moments" and achievements
+- Purple for creative/imaginative content
+- Green for progress indicators and success states
+
+### Typography
+**Primary Font**: Inter (clean, modern, highly readable)
+- **Headings**: Inter Bold, 24-32px
+- **Body Text**: Inter Regular, 16-18px
+- **Chat Text**: Inter Medium, 16px
+- **UI Labels**: Inter Medium, 14px
+
+### Visual Style Guidelines
+**Personality**: Friendly but sophisticated, approachable but not childish
+**Illustrations**: Custom-designed, diverse characters, scientific/mathematical themes
+**Icons**: Outlined style, consistent stroke weight, universally understood
+**Spacing**: Generous white space to reduce cognitive load
+**Imagery**: Focus on thought experiments and real-world connections
+
+---
+
+## 5. Key Screens & Wireframes
+
+### 5.1 Parent Dashboard (Desktop/Tablet)
+```
+Header: [Logo] [Child's Name] [Settings] [Help]
+
+Main Content Area:
+┌─────────────────────────────────────────────────────────┐
+│ Weekly Progress Overview                                │
+│ [Chart showing engagement & comprehension scores]       │
+└─────────────────────────────────────────────────────────┘
+
+┌───────────────────┐ ┌─────────────────────────────────┐
+│ Recent Insights   │ │ Today's Session Summary         │
+│ • Alex grasped    │ │ Topic: Fractions               │
+│   fractions but   │ │ Duration: 18 minutes           │
+│   struggles with  │ │ Breakthrough: Finally understood│
+│   decimals        │ │ why 1/2 = 0.5                  │
+│ • Shows strong    │ │ Next: Decimal operations       │
+│   visual learning │ │                                │
+└───────────────────┘ └─────────────────────────────────┘
+
+[Detailed Session History] [Adjust Learning Preferences]
+```
+
+### 5.2 Child Chat Interface (Mobile)
+```
+┌─────────────────────────────────────────────┐
+│ [Back] AI Tutor: Maya 🧬        [Profile] │
+├─────────────────────────────────────────────┤
+│                                             │
+│  🤖 Hey Alex! Ready for an adventure        │
+│     in the world of atoms today?            │
+│                            [12:30 PM]       │
+│                                             │
+│                     Yeah, let's do it! 💪  │
+│                            [12:31 PM]       │
+│                                             │
+│  🤖 Imagine you're shrinking down to        │
+│     the size of an ant. What do you         │
+│     think you'd see if you looked at        │
+│     a drop of water super closely?          │
+│                            [12:31 PM]       │
+│                                             │
+│                     Hmm... tiny water       │
+│                     particles?              │
+│                            [12:32 PM]       │
+│                                             │
+├─────────────────────────────────────────────┤
+│ [Mic] Type your message...          [Send] │
+└─────────────────────────────────────────────┘
+```
+
+### 5.3 Parent Onboarding Questionnaire
+```
+┌─────────────────────────────────────────────┐
+│ Step 3 of 5: Learning Style                │
+│ ████████████░░░░ 60%                       │
+├─────────────────────────────────────────────┤
+│                                             │
+│ How does your child best understand         │
+│ new concepts?                               │
+│                                             │
+│ ☐ Visual diagrams and pictures              │
+│ ☐ Hands-on activities and experiments       │
+│ ☐ Stories and real-world examples           │
+│ ☐ Step-by-step logical explanations         │
+│ ☐ Discussion and asking questions           │
+│                                             │
+│ When your child gets frustrated with        │
+│ homework, they typically:                   │
+│                                             │
+│ ○ Give up quickly                           │
+│ ○ Get emotional/upset                       │
+│ ○ Ask for help immediately                  │
+│ ○ Keep trying different approaches          │
+│ ○ Take a break and come back later          │
+│                                             │
+│           [Back]              [Continue]    │
+└─────────────────────────────────────────────┘
+```
+
+---
+
+## 6. Interaction Patterns
+
+### 6.1 Socratic Method Implementation
+**Pattern**: Question → Reflection → Guided Discovery → Application
+
+**Example Flow**:
+1. **AI**: "You know how ice melts in your drink? What do you think is happening to the ice?"
+2. **Student**: "It's turning into water?"
+3. **AI**: "Exactly! Now, what do you think would happen if we could make it even hotter?"
+4. **Student**: "It would... disappear?"
+5. **AI**: "Not disappear - transform! Let me tell you about a magical process called evaporation..."
+
+### 6.2 Progress Visualization
+**Concept Mastery Tree**: Visual representation showing how concepts build upon each other
+- Completed concepts: Green checkmarks
+- Current learning: Orange highlight
+- Future concepts: Soft gray outline
+
+### 6.3 Error Handling & Encouragement
+**When Student is Confused**:
+- AI: "That's a really thoughtful attempt! Let me ask it a different way..."
+- Offer alternative explanations
+- Break down into smaller steps
+- Use different analogies
+
+**When Student is Frustrated**:
+- AI: "You know what? Even Einstein got stuck sometimes. Want to try a quick thought experiment?"
+- Suggest break or topic change
+- Celebrate small wins
+- Remind of previous successes
+
+---
+
+## 7. Technical Specifications for Frontend
+
+### 7.1 Data Requirements from Backend
+**User Profile Data**:
+- Child's learning style preferences
+- Interest categories and specific topics
+- Session history and progress tracking
+- Parent settings and monitoring preferences
+
+**Real-time Chat Data**:
+- Message history with timestamps
+- AI response context and reasoning
+- Engagement metrics (response time, message length)
+- Concept mastery indicators
+
+### 7.2 Key Frontend Features
+**Chat Interface**:
+- Real-time messaging with typing indicators
+- Voice input capability
+- Rich media support (images, simple animations)
+- Message history with search functionality
+
+**Progress Tracking**:
+- Visual progress bars and achievement badges
+- Concept mastery tree visualization
+- Session summaries and insights
+- Streak counters and engagement metrics
+
+### 7.3 Performance Requirements
+- Chat messages load within 500ms
+- Smooth scrolling on all devices
+- Offline capability for reviewing past sessions
+- Push notifications for session reminders
+
+---
+
+## 8. Success Metrics & Testing Plan
+
+### 8.1 User Testing Goals
+**Prototype Testing** (Week 1-2):
+- Can parents complete onboarding in under 10 minutes?
+- Do children understand how to interact with the AI?
+- Is the visual design appealing but not distracting?
+
+**Usability Testing** (Week 3-4):
+- Navigation flow testing
+- Chat interface responsiveness
+- Progress visualization clarity
+
+### 8.2 Key Performance Indicators
+**Engagement Metrics**:
+- Session length (target: 15+ minutes)
+- Messages per session (target: 20+ exchanges)
+- Return rate (target: 80% daily active users)
+
+**Learning Metrics**:
+- Concept mastery progression
+- Quality of student responses (depth of understanding)
+- Parent satisfaction with progress insights
+
+---
+
+## 9. Future Enhancements
+
+### Phase 2 Features
+- Voice conversation capability
+- Augmented reality experiments
+- Peer collaboration features
+- Advanced analytics for schools
+
+### Phase 3 Vision
+- Multiple subject areas (history, literature, coding)
+- AI personality customization
+- Teacher collaboration tools
+- International curriculum support
+
+---
+
+## 10. Design File Organization
+
+### Figma File Structure
+```
+📁 AI Tutor Design System
+├── 🎨 Style Guide
+│   ├── Colors & Typography
+│   ├── Component Library
+│   └── Icon Set
+├── 📱 Mobile Designs
+│   ├── Child Chat Interface
+│   ├── Onboarding Flows
+│   └── Progress Views
+├── 💻 Desktop Designs
+│   ├── Parent Dashboard
+│   ├── Admin Settings
+│   └── Detailed Analytics
+└── 🔄 User Flows
+    ├── Parent Journey
+    ├── Child Journey
+    └── Daily Session Flow
+```
+
+---
+
+*This design document will be iteratively updated as we refine the user experience and gather feedback from prototyping and testing phases.*
